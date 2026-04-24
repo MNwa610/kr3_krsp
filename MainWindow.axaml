@@ -1,0 +1,318 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HttpMonitoringSystem.MainWindow"
+        Width="1600" Height="1000"
+        MinWidth="1300" MinHeight="800"
+        Title="HTTP Monitoring System | Professional Edition"
+        Background="Transparent"
+        FontFamily="Segoe UI,Segoe UI Light,sans-serif"
+        TransparencyLevelHint="AcrylicBlur"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.Styles>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#1E293B"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="CaretBrush" Value="#3B82F6"/>
+      <Setter Property="BorderBrush" Value="#334155"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    
+    <Style Selector="TextBox:focus">
+      <Setter Property="BorderBrush" Value="#3B82F6"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="Background" Value="#1E293B"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Padding" Value="14,10"/>
+    </Style>
+
+    <Style Selector="Button:pointerover">
+      <Setter Property="Opacity" Value="0.9"/>
+    </Style>
+
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="#1E293B"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#334155"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+  </Window.Styles>
+
+  <Panel>
+    <Border CornerRadius="12" Margin="2" Background="#0F172A"/>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="0">
+      
+      <!-- ===== HEADER ===== -->
+      <Border Grid.Row="0" Background="#1E293B" Padding="16,12" BorderBrush="#334155" BorderThickness="0,0,0,1">
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+          <Border Background="Transparent" CornerRadius="10" Padding="6">
+            <Path Data="M21 6h-2v2h-2V6h-2V4h2V2h2v2h2v2zm-6-4v2h-2V2h-2v6h2V6h2v10h-4v2h6v-2h-2V6h2v2h2V2h-2zM9 2H5v16h4v2H3V2h6v2z" 
+                  Fill="#3B82F6" Width="24" Height="24" Stretch="Uniform"/>
+          </Border>
+          <StackPanel>
+            <TextBlock Text="HTTP Monitor" FontSize="20" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="Professional v2.0" FontSize="11" Foreground="#64748B" TextAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+      <Grid Grid.Row="1" ColumnDefinitions="380,*,380" RowDefinitions="*" Margin="15" ColumnSpacing="15">
+        
+        <!-- ========== ЛЕВАЯ КОЛОНКА ========== -->
+        <Border Grid.Column="0" Background="#1E293B" CornerRadius="12" Padding="18"
+                BorderBrush="#334155" BorderThickness="1">
+          <StackPanel Spacing="16">
+            
+            <StackPanel>
+              <TextBlock Text="🚀 СЕРВЕР" FontSize="16" FontWeight="Bold" Foreground="White"/>
+              <TextBlock Text="Управление и мониторинг" FontSize="11" Foreground="#64748B"/>
+            </StackPanel>
+
+            <!-- Порт -->
+            <Border Background="#0F172A" CornerRadius="10" Padding="14" BorderBrush="#334155" BorderThickness="1">
+              <StackPanel Spacing="10">
+                <TextBlock Text="Порт сервера" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"/>
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBox x:Name="PortBox" Text="5000" FontSize="14" FontWeight="SemiBold"/>
+                  <Border Grid.Column="1" Background="#3B82F6" CornerRadius="5" Padding="6,3" Margin="10,0,0,0">
+                    <TextBlock Text="TCP" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                  </Border>
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <!-- Кнопки -->
+            <StackPanel Spacing="8">
+              <Button Content="▶ ЗАПУСТИТЬ" Click="StartServer_Click" 
+                      Background="#10B981" Foreground="White" Padding="12,8"/>
+              <Button Content="⏹ ОСТАНОВИТЬ" Click="StopServer_Click" 
+                      Background="#EF4444" Foreground="White" Padding="12,8"/>
+            </StackPanel>
+
+            <!-- Статистика -->
+            <Border Background="#0F172A" CornerRadius="10" Padding="14" BorderBrush="#334155" BorderThickness="1">
+              <StackPanel Spacing="12">
+                <TextBlock Text="📈 СТАТИСТИКА" FontSize="12" FontWeight="Bold" Foreground="#94A3B8"/>
+                
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="3">
+                    <TextBlock Text="GET запросы" FontSize="11" Foreground="#64748B"/>
+                    <TextBlock x:Name="StatsGetCount" Text="0" FontSize="24" FontWeight="Bold" 
+                               Foreground="#3B82F6" FontFamily="Courier New"/>
+                  </StackPanel>
+                  <Border Background="#3B82F6" CornerRadius="6" Padding="6" Width="40" Height="40">
+                    <TextBlock Text="GET" FontSize="10" FontWeight="Bold" Foreground="White" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="3">
+                    <TextBlock Text="POST запросы" FontSize="11" Foreground="#64748B"/>
+                    <TextBlock x:Name="StatsPostCount" Text="0" FontSize="24" FontWeight="Bold" 
+                               Foreground="#8B5CF6" FontFamily="Courier New"/>
+                  </StackPanel>
+                  <Border Background="#8B5CF6" CornerRadius="6" Padding="6" Width="40" Height="40">
+                    <TextBlock Text="POST" FontSize="10" FontWeight="Bold" Foreground="White" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                </Grid>
+
+                <Rectangle Height="1" Fill="#334155"/>
+
+                <StackPanel>
+                  <TextBlock Text="Среднее время" FontSize="11" Foreground="#64748B"/>
+                  <TextBlock x:Name="StatsAvgTime" Text="0 ms" FontSize="20" FontWeight="Bold" 
+                             Foreground="#10B981" FontFamily="Courier New"/>
+                </StackPanel>
+                
+                <StackPanel>
+                  <TextBlock Text="Время работы" FontSize="11" Foreground="#64748B"/>
+                  <TextBlock x:Name="StatsUptime" Text="00:00:00" FontSize="18" FontWeight="Bold" 
+                             Foreground="White" FontFamily="Courier New"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <!-- Логи -->
+            <StackPanel Spacing="8">
+              <TextBlock Text="📝 ЛОГИ" FontSize="12" FontWeight="Bold" Foreground="#94A3B8"/>
+              <TextBox x:Name="LogsBox" Height="200" AcceptsReturn="True" IsReadOnly="True"
+                       Background="#0F172A" Foreground="#94A3B8" BorderBrush="#334155"
+                       FontFamily="Courier New" FontSize="9" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- ========== ЦЕНТРАЛЬНАЯ КОЛОНКА ========== -->
+        <Border Grid.Column="1" Background="#1E293B" CornerRadius="12" Padding="18"
+                BorderBrush="#334155" BorderThickness="1">
+          <StackPanel Spacing="14">
+            
+            <StackPanel>
+              <TextBlock Text="📡 HTTP КЛИЕНТ" FontSize="16" FontWeight="Bold" Foreground="White"/>
+              <TextBlock Text="Отправка запросов" FontSize="11" Foreground="#64748B"/>
+            </StackPanel>
+
+            <!-- URL -->
+            <StackPanel Spacing="6">
+              <TextBlock Text="URL адрес" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"/>
+              <TextBox x:Name="UrlBox" Text="http://localhost:5000/"/>
+            </StackPanel>
+
+            <!-- Метод -->
+            <StackPanel Spacing="6">
+              <TextBlock Text="HTTP метод" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"/>
+              <ComboBox x:Name="MethodBox" SelectedIndex="0">
+                <ComboBoxItem>GET</ComboBoxItem>
+                <ComboBoxItem>POST</ComboBoxItem>
+              </ComboBox>
+            </StackPanel>
+
+            <!-- Тело -->
+            <StackPanel Spacing="6">
+              <TextBlock Text="Тело запроса (JSON)" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"/>
+              <TextBox x:Name="BodyBox" Height="80" AcceptsReturn="True" 
+                       FontFamily="Courier New" FontSize="9" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Кнопка -->
+            <Button Content="🚀 ОТПРАВИТЬ ЗАПРОС" Click="SendRequest_Click" 
+                    Background="#3B82F6" Foreground="White" Padding="12,8"/>
+
+            <!-- Ответ -->
+            <StackPanel Spacing="6">
+              <TextBlock Text="📥 Ответ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"/>
+              <TextBox x:Name="ResponseBox" Height="150" AcceptsReturn="True" IsReadOnly="True"
+                       Background="#0F172A" Foreground="#10B981" BorderBrush="#334155"
+                       FontFamily="Courier New" FontSize="9" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- ========== ПРАВАЯ КОЛОНКА ========== -->
+        <Border Grid.Column="2" Background="#1E293B" CornerRadius="12" Padding="18"
+                BorderBrush="#334155" BorderThickness="1">
+          <StackPanel Spacing="14">
+            
+            <StackPanel>
+              <TextBlock Text="📊 АНАЛИТИКА" FontSize="16" FontWeight="Bold" Foreground="White"/>
+              <TextBlock Text="Статистика ответов" FontSize="11" Foreground="#64748B"/>
+            </StackPanel>
+
+            <!-- Статусы -->
+            <Border Background="#0F172A" CornerRadius="10" Padding="14" BorderBrush="#334155" BorderThickness="1">
+              <StackPanel Spacing="12">
+                <TextBlock Text="Статусы ответов" FontSize="12" FontWeight="Bold" Foreground="#94A3B8"/>
+                
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Rectangle Width="3" Height="16" Fill="#10B981" RadiusX="1"/>
+                    <TextBlock Text="2xx Успешно" FontSize="11" Foreground="#E2E8F0"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" x:Name="StatsSuccess" Text="0" FontSize="18" FontWeight="Bold" 
+                             Foreground="#10B981" FontFamily="Courier New"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Rectangle Width="3" Height="16" Fill="#3B82F6" RadiusX="1"/>
+                    <TextBlock Text="3xx Редирект" FontSize="11" Foreground="#E2E8F0"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" x:Name="StatsRedirect" Text="0" FontSize="18" FontWeight="Bold" 
+                             Foreground="#3B82F6" FontFamily="Courier New"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Rectangle Width="3" Height="16" Fill="#F59E0B" RadiusX="1"/>
+                    <TextBlock Text="4xx Ошибка" FontSize="11" Foreground="#E2E8F0"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" x:Name="StatsClientError" Text="0" FontSize="18" FontWeight="Bold" 
+                             Foreground="#F59E0B" FontFamily="Courier New"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Rectangle Width="3" Height="16" Fill="#EF4444" RadiusX="1"/>
+                    <TextBlock Text="5xx Ошибка" FontSize="11" Foreground="#E2E8F0"/>
+                  </StackPanel>
+                  <TextBlock Grid.Column="2" x:Name="StatsServerError" Text="0" FontSize="18" FontWeight="Bold" 
+                             Foreground="#EF4444" FontFamily="Courier New"/>
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <!-- RPM -->
+            <Border Background="#0F172A" CornerRadius="10" Padding="14" BorderBrush="#334155" BorderThickness="1">
+              <StackPanel Spacing="10">
+                <TextBlock Text="Запросы в минуту" FontSize="12" FontWeight="Bold" Foreground="#94A3B8"/>
+                <TextBox x:Name="RequestsPerMinuteBox" Height="160" AcceptsReturn="True" IsReadOnly="True"
+                         Background="Transparent" Foreground="#64748B" BorderBrush="#334155"
+                         FontFamily="Courier New" FontSize="8" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- ========== НИЖНЯЯ ПАНЕЛЬ ========== -->
+      <Border Grid.Row="2" Background="#1E293B" CornerRadius="12" Padding="15" Margin="15,10,15,15"
+              BorderBrush="#334155" BorderThickness="1">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+          
+          <StackPanel Grid.Column="0" VerticalAlignment="Center">
+            <TextBlock Text="🔍 ФИЛЬТРЫ" FontSize="14" FontWeight="Bold" Foreground="White"/>
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+            
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Метод:" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" VerticalAlignment="Center"/>
+              <ComboBox x:Name="FilterMethodBox" SelectedIndex="0" Width="100" Padding="8,4">
+                <ComboBoxItem>All</ComboBoxItem>
+                <ComboBoxItem>GET</ComboBoxItem>
+                <ComboBoxItem>POST</ComboBoxItem>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Статус:" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" VerticalAlignment="Center"/>
+              <ComboBox x:Name="FilterStatusBox" SelectedIndex="0" Width="110" Padding="8,4">
+                <ComboBoxItem>All</ComboBoxItem>
+                <ComboBoxItem>200</ComboBoxItem>
+                <ComboBoxItem>201</ComboBoxItem>
+                <ComboBoxItem>400</ComboBoxItem>
+                <ComboBoxItem>500</ComboBoxItem>
+              </ComboBox>
+            </StackPanel>
+
+            <Button Content="ПРИМЕНИТЬ" Click="ApplyFilter_Click"
+                    Background="#3B82F6" Foreground="White" Padding="15,6" FontSize="11"/>
+          </StackPanel>
+
+          <TextBox Grid.Column="2" x:Name="FilteredLogsBox" AcceptsReturn="True" IsReadOnly="True" Width="300"
+                   Background="#0F172A" Foreground="#94A3B8" BorderBrush="#334155"
+                   FontFamily="Courier New" FontSize="9" TextWrapping="NoWrap" Padding="8,4"/>
+        </Grid>
+      </Border>
+
+    </Grid>
+  </Panel>
+</Window>
